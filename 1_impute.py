@@ -5,6 +5,7 @@ import sys
 import os
 import scanpy as sc
 import warnings
+import yaml
 
 warnings.filterwarnings('ignore')
 
@@ -160,7 +161,13 @@ def get_args():
     parser.add_argument("--outdir", type=str, default="./results/P2CRC")
     parser.add_argument("--methods", type=str, default="SpaGE,Tangram,gimVI",
                         help="Comma separated: SpaGE,Tangram,gimVI")
-    parser.add_argument("--cell_type", default="T", help="Cell type column name")        
+    parser.add_argument("--cell_type", default="T", help="Cell type column name")
+    parser.add_argument(
+        "--marker_yaml",
+        type=str,
+        default="./cell_type_marker/1.yaml",
+        help="YAML file containing selected_marker_genes; if exists, only keep overlap genes"
+    )
     return parser.parse_args()
 
 
@@ -213,6 +220,33 @@ def main():
         columns=st_adata.var_names
     )
 
+    # 读取 marker YAML，并提取基因集合（如果文件存在）
+    marker_genes = None
+    if args.marker_yaml is not None and os.path.isfile(args.marker_yaml):
+        try:
+            with open(args.marker_yaml, "r") as f:
+                marker_cfg = yaml.safe_load(f)
+            selected = marker_cfg.get("selected_marker_genes", {})
+
+            genes_set = set()
+            if isinstance(selected, dict):
+                # 默认把所有 cell type 的 marker 基因并到一起
+                for v in selected.values():
+                    if isinstance(v, list):
+                        genes_set.update(v)
+
+            if genes_set:
+                marker_genes = set(str(g) for g in genes_set)
+                print(f"Loaded {len(marker_genes)} marker genes from {args.marker_yaml}")
+            else:
+                print(f"No marker genes found in {args.marker_yaml}, will keep all genes.")
+        except Exception as e:
+            print(f"Failed to read marker yaml {args.marker_yaml}: {e}")
+            marker_genes = None
+    else:
+        if args.marker_yaml is not None:
+            print(f"Marker yaml file not found: {args.marker_yaml}, will keep all genes.")
+
     # 逐方法运行并输出
     for method in methods:
         print("\n" + "=" * 60)
@@ -232,6 +266,15 @@ def main():
         # 行对齐 ST obs_names
         if not res_df.index.equals(st_adata.obs_names):
             res_df = res_df.reindex(st_adata.obs_names)
+
+        # 如果有 marker_genes，则只保留与之有 overlap 的基因
+        if marker_genes is not None:
+            overlap_genes = [g for g in res_df.columns if g in marker_genes]
+            if len(overlap_genes) > 0:
+                print(f"Using {len(overlap_genes)} / {len(res_df.columns)} genes overlapping with marker list.")
+                res_df = res_df[overlap_genes]
+            else:
+                print("No overlap between imputed genes and marker genes, keep all genes.")
 
         adata_impute = sc.AnnData(
             X=res_df.values,

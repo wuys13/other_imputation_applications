@@ -1,0 +1,69 @@
+selected_marker_genes:
+  T:
+    - CD3D
+    - CD3E
+    - CD2
+    - GNLY
+    - CD4
+    - CD8A
+    - TRBC1
+    - PRDM1
+    - GZMA
+  B:
+    - MS4A1
+    - CD19
+    - CD79B
+    - PAX5
+  Plasma:
+    - MZB1
+    - JCHAIN
+    - XBP1
+    - PRDM1
+    - IGKC
+  Monocytes:
+    - CD14
+    - FCGR3A
+    - S100A8
+    - S100A9
+    - LYZ
+  DC:
+    - LAMP3
+    - CLEC9A
+    - LYZ
+    - IL7R
+  Mast:
+    - KIT
+    - ITGAX
+  Vascular EC:
+    - PECAM1
+    - S100A8
+    - VWF
+  Tumor:
+    - TFF3
+  SMC:
+    - CNN1
+    - MYH11
+    - CSPG4
+  Pericyte:
+    - RGS5
+    - TAGLN
+    - COL3A1
+    - COL1A2
+  Fibroblast:
+    - PDGFRA
+    - DCN
+    - LUM
+    - COL1A1
+    - KLRD1
+  Lymphatic EC:
+    - PROX1
+    - FLT4
+    - LYVE1
+    - PECAM1
+    - PDPN
+    - KDR
+  Intestinal Epithelial:
+    - MUC2
+    - KRT8
+  Gliacyte:
+    - CSPG4
