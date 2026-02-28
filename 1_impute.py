@@ -161,11 +161,11 @@ def get_args():
     parser.add_argument("--outdir", type=str, default="./results/P2CRC")
     parser.add_argument("--methods", type=str, default="SpaGE,Tangram,gimVI",
                         help="Comma separated: SpaGE,Tangram,gimVI")
-    parser.add_argument("--cell_type", default="T", help="Cell type column name")
+    parser.add_argument("--cell_type", default=None, help="Cell type column name")
     parser.add_argument(
         "--marker_yaml",
         type=str,
-        default="./cell_type_marker/1.yaml",
+        default=None,
         help="YAML file containing selected_marker_genes; if exists, only keep overlap genes"
     )
     return parser.parse_args()

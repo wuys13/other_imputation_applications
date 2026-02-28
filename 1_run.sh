@@ -10,10 +10,14 @@ method=Tangram
 
 # python 1_impute.py --methods $method --cell_type $cell_type
 
-method=SpaGE
-cell_types=(TAM T Fibroblast)
-for cell_type in $cell_types; do
-    echo "Running $method for $cell_type"
-    python 1_impute.py --methods $method --cell_type $cell_type
-done
+# method=SpaGE
+# cell_types=(TAM T Fibroblast)
+# for cell_type in $cell_types; do
+#     echo "Running $method for $cell_type"
+#     python 1_impute.py --methods $method --cell_type $cell_type
+# done
+
+marker_yaml=./cell_type_marker/1.yaml
+python 1_impute.py --methods $method --marker_yaml $marker_yaml
+
 echo "Finished"
