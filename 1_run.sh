@@ -17,6 +17,7 @@ method=Tangram
 #     python 1_impute.py --methods $method --cell_type $cell_type
 # done
 
+# 跑出所有 cell type 的 marker 基因的 imputation，为了比 TPM 等指标
 marker_yaml=./cell_type_marker/1.yaml
 python 1_impute.py --methods $method --marker_yaml $marker_yaml
 

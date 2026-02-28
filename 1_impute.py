@@ -246,6 +246,7 @@ def main():
     else:
         if args.marker_yaml is not None:
             print(f"Marker yaml file not found: {args.marker_yaml}, will keep all genes.")
+    print(marker_genes)
 
     # 逐方法运行并输出
     for method in methods:
@@ -262,7 +263,8 @@ def main():
         else:
             print(f"Unknown method: {method}, skip.")
             continue
-
+        print(res_df.shape)
+        
         # 行对齐 ST obs_names
         if not res_df.index.equals(st_adata.obs_names):
             res_df = res_df.reindex(st_adata.obs_names)
@@ -281,6 +283,7 @@ def main():
             obs=st_adata.obs.copy(),
             var=pd.DataFrame(index=res_df.columns)
         )
+        print(adata_impute)
 
         out_path = os.path.join(outdir, f"{method}_impute_all.h5ad")
         adata_impute.write(out_path)
