@@ -1,0 +1,46 @@
+selected_marker_genes:
+  T:
+    - CD8A
+    - GZMA
+    - CD3D
+    - CD3E
+    - CD2
+    - TRBC1
+  B:
+    - CD19
+    - CD79B
+    - PAX5
+    - MS4A1
+  Plasma:
+    - MZB1
+    - XBP1
+    - JCHAIN
+    - IGKC
+  DC:
+    - LAMP3
+    - CLEC9A
+  Monocytes:
+    - FCGR3A
+    - S100A8
+    - S100A9
+    - CD14
+  SMC:
+    - CNN1
+    - MYH11
+  Fibroblast:
+    - PDGFRA
+    - DCN
+    - LUM
+    - COL1A1
+  Pericyte:
+    - RGS5
+    - COL3A1
+    - COL1A2
+  Mast:
+    - KIT
+  Lymphatic EC:
+    - PROX1
+    - FLT4
+    - LYVE1
+  Intestinal Epithelial:
+    - MUC2

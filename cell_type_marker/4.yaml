@@ -1,0 +1,30 @@
+selected_marker_genes:
+  T:
+    - CD3D
+    - CD3E
+  B:
+    - CD79B
+    - MS4A1
+  Plasma:
+    - JCHAIN
+    - IGKC
+  Lymphatic EC:
+    - PROX1
+    - FLT4
+  SMC:
+    - CNN1
+    - MYH11
+  Fibroblast:
+    - LUM
+    - COL1A1
+  Pericyte:
+    - RGS5
+    - NOTCH3
+  Mast:
+    - KIT
+  Intestinal Epithelial:
+    - MUC2
+  Monocytes:
+    - CD14
+  DC:
+    - LAMP3

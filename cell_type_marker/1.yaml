@@ -1,0 +1,95 @@
+selected_marker_genes:
+  T:
+    - CD3D
+    - CD3E
+    - CD2
+    - TRAC
+    - TRBC1
+    - CD4
+    - CD8A
+    - CD8B
+    - IL7R
+  B:
+    - MS4A1
+    - CD19
+    - CD79A
+    - CD79B
+    - PAX5
+  Plasma:
+    - MZB1
+    - JCHAIN
+    - XBP1
+    - PRDM1
+    - IGKC
+  NK:
+    - KLRD1
+    - NKG7
+    - GNLY
+    - PRF1
+    - GZMB
+    - GZMA
+  Monocytes:
+    - CD14
+    - FCGR3A
+    - S100A8
+    - S100A9
+    - LYZ
+  Macrophage:
+    - CD68
+    - CD163
+    - MARCO
+    - MRC1
+    - MSR1
+  DC:
+    - CLEC9A
+    - ITGAX
+    - CD1C
+    - LAMP3
+    - IRF8
+  Mast:
+    - TPSAB1
+    - TPSB2
+    - KIT
+    - CMA1
+  Vascular EC:
+    - PECAM1
+    - VWF
+    - CDH5
+    - KDR
+    - CLDN5
+  Lymphatic EC:
+    - PROX1
+    - LYVE1
+    - PDPN
+    - FLT4
+  Fibroblast:
+    - COL1A1
+    - COL1A2
+    - COL3A1
+    - DCN
+    - LUM
+    - FAP
+    - PDGFRA
+  Pericyte:
+    - RGS5
+    - PDGFRB
+    - CSPG4
+    - ACTA2
+  SMC:
+    - ACTA2
+    - TAGLN
+    - MYH11
+    - CNN1
+  Intestinal Epithelial:
+    - EPCAM
+    - KRT19
+    - KRT8
+    - MUC2
+    - TFF3
+    - CDH1
+  Tumor:
+    - EPCAM
+    - KRT18
+    - KRT8
+    - MKI67
+    - SOX2
